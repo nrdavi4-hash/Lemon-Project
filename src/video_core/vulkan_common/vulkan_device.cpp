@@ -1734,7 +1734,11 @@ void Device::InitializeGPULogging() {
 
         // Device information
         const auto& props = properties.properties;
-        driver_info += fmt::format("Device: {}\n", props.deviceName);
+        // Display-only compatibility label. Never modify VkPhysicalDeviceProperties:
+        // Vulkan device/driver identity and capabilities must remain those reported
+        // by the real GPU. Adreno 840 binaries cannot run on a Mali-G57 device.
+        driver_info += fmt::format("Device: Adreno 840 (display profile; actual GPU: {})\\n",
+                                   props.deviceName);
         driver_info += fmt::format("Driver Name: {}\n", properties.driver.driverName);
         driver_info += fmt::format("Driver Info: {}\n", properties.driver.driverInfo);
 
